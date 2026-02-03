@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Web Gabut Hafiz">
+    <title>Website gabut</title>
+
+    <link href="style.css" rel="stylesheet" />
+  </head> 
+
+  <body>
+   <canvas id="network-canvas"></canvas>
+   <div id="custom-toast"></div>
+
+    <div id="custom-confirm-modal">
+      <div class="modal-content">
+        <h3>❗ Peringatan</h3>
+        <p id="confirm-message">
+          Apakah Anda yakin ingin logout?, anda akan meninggalkan web ini untuk selamanya.<br><br><i>Seperti dia yang meninggalkanmu untuk selamanya, dan tidak mungkin bisa kembali🥀</i>
+        </p>
+        <div class="modal-buttons">
+          <button class="confirm-btn" id="modal-confirm-yes">Ya, Logout</button>
+          <button class="cancel-btn" id="modal-confirm-no">Engga deh</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="splash-screen">
+      <div class="loader"></div>
+      <p class="splash-text">LOADING DULU MASS...</p>
+    </div>
+
+        <div id="auth-screen">
+      <div class="login-box">
+        <img src="ProfileMenu.jpg" alt="Foto Profil" class="profile-img">
+      </div>
+      <h1>👋 Login dulu om</h1>
+      <p style="margin-bottom: 25px;">
+        Masukkan Username Anda (3-15 Karakter)
+      </p>
+      <input id="username-input" placeholder="Masukkan Username..." type="text" />
+      <button onclick="loginMenu()">Gasken Login</button>
+    </div>
+
+    <button id="floating-comment-btn" onclick="komenGajelas()">
+      💬
+    </button>
+
+    <div class="container" id="main-content" style="display:none;">
+      <div id="user-profile-container"></div>
+
+      <div class="header-card">
+        <header>
+          <h1><span class="text-pulse">Welcome</span></h1>
+          <h2>Selamat datang di web gajelas</h2>
+
+          <div class="quote-box">
+            <span class="text-pulse">Hanya Gabut! Bukan bermaksud apa-apa🙏</span>
+          </div>
+
+          <div class="dev-box" onclick="ke('https://github.com/HafizGabut105')">👤 <strong>Pengembang: Hafiz</strong></div>
+        <div class="social-row">
+  
+  <a href="mailto:hafizaja7787@gmail.com" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" class="icon-white mail">
+    </a>
+  
+  <a href="https://youtube.com/@hafizmc105" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" class="icon-white yt">
+  </a>
+
+  
+  <a href="https://wa.me/6285161338283" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" class="icon-white wa">
+  </a>
+
+ 
+  <a href="https://tiktok.com/@hafizz_105" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" class="icon-white tt">
+  </a>
+  
+  <img src="Salin.png" 
+     alt="Salin"
+     class="icon-white link" 
+     onclick="copyLink()">
+</div>
+        </header>
+      </div>
+
+      <span class="menu">Menu Button</span>
+
+      <nav class="btn-list">
+        <button onclick="kontenMenu('pendahuluan')">
+          <span class="tai">📚 Pendahuluan</span>
+        </button>
+
+        <button onclick="kontenMenu('tentang')">
+          <span class="tai">🌐 Tentang Web</span>
+        </button>
+        
+      <!-- <button onclick="kontenMenu('minecraft')">
+          <span class="tai">📥 Link Download Minecraft Ori</span>
+        </button> 
+
+        <button onclick="kontenMenu('mediafire')">
+          <span class="tai">📁 MC Mods, Add-ons, and maps</span>
+        </button> -->
+
+        <button onclick="kontenMenu('ngl')"> 
+        <span class="tai">🎭 Kirim Admin Pesan Anonim</span>
+        </button>
+        
+        <button onclick="kontenMenu('khodam')">
+        <span class="tai">👻 Cek Khodam</span>
+        </button>
+        
+       <button onclick="kontenMenu('cekganteng')">
+         <span class="tai">😎 Cek Ganteng</span>
+         </button>
+         
+        <button onclick="kontenMenu('cekcantik')">
+         <span class="tai">😍 Cek Cantik</span>
+         </button>
+         
+         <button onclick="kontenMenu('ramaljodoh')">
+           <span class="tai">💘 Ramal Jodoh</span>
+           </button>
+           
+          <button onclick="kontenMenu('tambahxp')">
+            <span class="tai">🎟 Game Penambah XP</span>
+          </button>
+         
+     <!--   <button onclick="kontenMenu('ytmp3')"><span class="tai">🎵 YT to MP3</span>
+         </button> -->
+
+        <button onclick="kontenMenu('rekening')">
+          <span class="tai">💳 Nomor Rekening Admin</span>
+        </button>
+        
+        <button onclick="kontenMenu('game')">
+          <span class="tai">🎮 Game Gabut Buatan Admin</span>
+        </button>
+
+        <button onclick="kontenMenu('coding')">
+          <span class="tai">💻 Belajar Coding</span>
+        </button>
+
+        <button onclick="kontenMenu('quiz')">
+          <span class="tai">🧠 Quiz Tentang Coding (Basic)</span>
+        </button>
+        
+        <!--<button onclick="showQuiz()"><span class="tai">🧠 Coding Playground</span></button> -->
+
+        <button onclick="kontenMenu('quizrandom')">
+          <span class="tai">🧠 Latihan Soal Mata Pelajaran Dasar</span>
+        </button>
+        
+        <button onclick="kontenMenu('liternumer')">
+          <span class="tai">🧠 Latihan Soal Literasi Dan Numerasi</span>
+        </button>
+        
+        <button onclick="kontenMenu('suport')">
+          <span class="tai">💰 Suport admin</span>
+        </button>
+      </nav>
+        
+      <span class="hafiz">Content</span>
+
+      <section id="content">
+        <p>Pilih menu di atas untuk melihat konten.</p>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
